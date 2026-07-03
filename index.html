@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrindo por Amor — Nutrição e Psicologia Infantil</title>
+<meta name="description" content="Clínica de nutrição e psicologia infantil em Curitiba. Alimentação e comportamento infantil, seletividade alimentar, obesidade infantil, terapia alimentar, psicologia e psicopedagogia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --cream:#FAF3E7;
+  --sand:#F0E5D3;
+  --brown:#6B4530;
+  --brown-deep:#4F3220;
+  --sage:#7C8A5C;
+  --sage-deep:#5F6B46;
+  --ink:#3A2E22;
+  --stone:#8A7F6E;
+  --line:rgba(107,69,48,0.16);
+  --shadow:0 24px 70px -30px rgba(79,50,32,0.35);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+body{
+  font-family:'Nunito',sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{
+  font-family:'Lora',serif;
+  font-weight:600;
+  line-height:1.15;
+  letter-spacing:-0.01em;
+  color:var(--brown-deep);
+}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+.container{max-width:1140px; margin:0 auto; padding:0 32px;}
+@media(max-width:640px){.container{padding:0 20px;}}
+
+.eyebrow{font-size:0.74rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--sage-deep);}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex; align-items:center; gap:10px; padding:16px 30px; border-radius:100px; font-weight:700; font-size:0.94rem; transition:transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease; white-space:nowrap;}
+.btn-primary{background:var(--brown); color:#fff; box-shadow:0 14px 32px -12px rgba(107,69,48,0.5);}
+.btn-primary:hover{background:var(--brown-deep); transform:translateY(-2px);}
+.btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--brown); color:var(--brown-deep);}
+.btn svg{width:18px; height:18px; flex-shrink:0;}
+
+/* ---------- SCROLL PROGRESS ---------- */
+.scroll-progress{position:fixed; top:0; left:0; height:2.5px; width:0%; background:var(--sage); z-index:200;}
+
+/* ---------- NAV ---------- */
+header{position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 0; transition:background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;}
+header.scrolled{background:rgba(250,243,231,0.94); backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line); padding:14px 0;}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; gap:20px;}
+.logo-mark{display:flex; align-items:center; gap:11px; flex-shrink:0;}
+.logo-mark .mark{width:38px; height:38px; flex-shrink:0; color:var(--brown);}
+.logo-mark .word{line-height:1.05;}
+.logo-mark .word b{display:block; font-family:'Lora',serif; font-size:1.05rem; color:var(--brown-deep);}
+.logo-mark .word span{display:block; font-size:0.62rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--sage-deep);}
+.nav-links{display:flex; align-items:center; gap:28px; font-size:0.88rem; font-weight:700;}
+.nav-links a{position:relative; padding:4px 0;}
+.nav-links a::after{content:''; position:absolute; left:0; bottom:-2px; width:0; height:1.5px; background:var(--brown); transition:width 0.25s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex; align-items:center; gap:14px; flex-shrink:0;}
+.nav-cta .btn{padding:12px 22px; font-size:0.85rem;}
+.menu-toggle{display:none; background:none; border:none; cursor:pointer; padding:6px; z-index:200; flex-shrink:0; color:var(--ink);}
+.menu-toggle span{display:block; width:24px; height:2px; background:currentColor; margin:5px 0; transition:0.3s;}
+
+@media(max-width:900px){
+  .nav-links{position:fixed; inset:0; background:var(--brown-deep); color:var(--cream); flex-direction:column; justify-content:center; gap:26px; font-size:1.3rem; font-family:'Lora',serif; font-weight:600; transform:translateX(100%); transition:transform 0.4s ease;}
+  .nav-links.open{transform:translateX(0);}
+  .nav-links a{color:var(--cream) !important;}
+  .nav-cta .btn-ghost{display:none;}
+  .menu-toggle{display:block;}
+}
+@media(max-width:480px){
+  .nav-cta .btn-primary span{display:none;}
+  .nav-cta .btn-primary{padding:13px;}
+}
+
+/* ---------- HERO ---------- */
+.hero{position:relative; padding:158px 0 100px; background:linear-gradient(180deg, var(--cream) 0%, var(--sand) 100%); overflow:hidden;}
+.hero-mark-bg{position:absolute; width:640px; height:640px; opacity:0.05; top:-140px; right:-180px; color:var(--brown);}
+.hero-grid{position:relative; display:grid; grid-template-columns:1fr; gap:36px; max-width:760px;}
+.hero-eyebrow{display:inline-flex; align-items:center; gap:10px; margin-bottom:22px;}
+.hero-eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--sage);}
+.hero h1{font-size:clamp(2.3rem, 4.4vw, 3.6rem);}
+.hero h1 em{font-style:italic; color:var(--brown);}
+.hero p.lede{margin-top:22px; max-width:560px; font-size:1.08rem; color:var(--ink); opacity:0.82;}
+.hero-actions{margin-top:34px; display:flex; flex-wrap:wrap; gap:16px;}
+.hero-tags{margin-top:44px; display:flex; flex-wrap:wrap; gap:10px;}
+.hero-tags span{font-size:0.82rem; font-weight:700; color:var(--brown-deep); background:#fff; border:1px solid var(--line); padding:8px 16px; border-radius:100px;}
+
+/* ---------- MOTHER-CHILD DIVIDER (signature) ---------- */
+.divider{position:relative; height:88px; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+.divider svg{width:44px; height:44px; opacity:0; transform:translateY(12px) scale(0.85);}
+.divider.revealed svg{animation:markRise 1s cubic-bezier(0.2,0.8,0.2,1) forwards;}
+.divider path{stroke:var(--brown); fill:none;}
+@keyframes markRise{to{opacity:0.85; transform:translateY(0) scale(1);}}
+
+/* ---------- SECTION SHARED ---------- */
+section{padding:100px 0;}
+@media(max-width:640px){section{padding:70px 0;}}
+.section-head{max-width:620px; margin-bottom:52px;}
+.section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+.section-head h2{font-size:clamp(1.9rem, 3.2vw, 2.5rem); margin-top:12px;}
+.section-head p{margin-top:16px; font-size:1.02rem; color:var(--stone);}
+
+/* ---------- REVEAL / STAGGER ---------- */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity 0.8s ease, transform 0.8s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+.stagger-item{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease;}
+.stagger-item.in{opacity:1; transform:translateY(0);}
+
+/* ---------- SOBRE ---------- */
+.sobre{background:#fff;}
+.sobre-inner{max-width:760px;}
+.sobre p{font-size:1.06rem; color:var(--ink); opacity:0.85; margin-top:16px;}
+.sobre p:first-of-type{margin-top:0;}
+.pain-grid{margin-top:36px; display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+@media(max-width:640px){.pain-grid{grid-template-columns:1fr;}}
+.pain-card{background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:22px 24px; font-family:'Lora',serif; font-style:italic; font-size:1.05rem; color:var(--brown-deep);}
+
+/* ---------- SERVIÇOS ---------- */
+.servicos{background:var(--brown-deep); color:var(--cream);}
+.servicos h2{color:var(--cream);}
+.servicos .eyebrow{color:#D9C39F;}
+.servicos .section-head p{color:rgba(250,243,231,0.68);}
+.serv-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(250,243,231,0.14); border:1px solid rgba(250,243,231,0.14);}
+@media(max-width:900px){.serv-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.serv-grid{grid-template-columns:1fr;}}
+.serv-card{background:var(--brown-deep); padding:34px 28px; display:flex; flex-direction:column; height:100%; transition:background 0.3s ease;}
+.serv-card:hover{background:#3D2718;}
+.serv-card .ico{width:38px; height:38px; margin-bottom:16px; color:#D9C39F;}
+.serv-card h3{font-size:1.12rem; color:var(--cream); font-weight:600;}
+.serv-card p{margin-top:10px; color:rgba(250,243,231,0.62); font-size:0.88rem; flex-grow:1;}
+.serv-card a.link{margin-top:18px; display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:0.84rem; color:#E0B584;}
+.serv-card a.link svg{width:14px; height:14px; transition:transform 0.2s ease;}
+.serv-card a.link:hover svg{transform:translateX(4px);}
+
+/* ---------- EQUIPE ---------- */
+.equipe{background:var(--cream);}
+.team-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+@media(max-width:760px){.team-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.team-grid{grid-template-columns:1fr;}}
+.team-card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; display:flex; align-items:center; gap:14px;}
+.team-card .avatar{width:52px; height:52px; border-radius:50%; background:var(--sand); display:flex; align-items:center; justify-content:center; font-family:'Lora',serif; font-weight:600; color:var(--brown-deep); font-size:1.1rem; flex-shrink:0;}
+.team-card h4{font-size:0.98rem; font-weight:700; font-family:'Nunito',sans-serif; color:var(--ink);}
+.team-card span{font-size:0.82rem; color:var(--stone);}
+
+/* ---------- OFERTA ---------- */
+.oferta{background:#fff;}
+.plan-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+@media(max-width:900px){.plan-grid{grid-template-columns:1fr; max-width:440px; margin:0 auto;}}
+.plan{background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:38px 30px; display:flex; flex-direction:column; text-align:center; transition:transform 0.3s ease, box-shadow 0.3s ease;}
+.plan:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+.plan.featured{border-color:var(--brown); background:#fff; position:relative; box-shadow:var(--shadow);}
+.plan.featured .tag{position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--brown); color:#fff; font-size:0.68rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; padding:5px 13px; border-radius:100px; white-space:nowrap;}
+.plan .plan-name{font-family:'Lora',serif; font-size:1.35rem;}
+.plan .plan-desc{color:var(--stone); font-size:0.92rem; margin-top:10px; margin-bottom:24px; flex-grow:1;}
+.plan .btn{width:100%; justify-content:center;}
+
+/* ---------- CONTATO ---------- */
+.local{background:var(--brown-deep); color:var(--cream); text-align:center;}
+.local-inner{max-width:580px; margin:0 auto;}
+.local .eyebrow{color:#D9C39F;}
+.local h2{color:var(--cream);}
+.local p.lede{margin-top:16px; color:rgba(250,243,231,0.72); font-size:1.05rem;}
+.local-actions{margin-top:34px; display:flex; flex-wrap:wrap; gap:16px; justify-content:center;}
+.social-row{display:flex; gap:12px; margin-top:30px; justify-content:center;}
+.social-btn{width:44px; height:44px; border-radius:50%; border:1px solid rgba(250,243,231,0.28); display:flex; align-items:center; justify-content:center; transition:0.25s ease; color:var(--cream);}
+.social-btn:hover{background:var(--sage); border-color:var(--sage);}
+.social-btn svg{width:19px; height:19px;}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--brown-deep); color:rgba(250,243,231,0.55); padding:32px 0; border-top:1px solid rgba(250,243,231,0.1);}
+.foot-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem;}
+
+/* ---------- WHATSAPP FLOAT ---------- */
+.wa-float{position:fixed; right:22px; bottom:22px; z-index:150; width:58px; height:58px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 32px -10px rgba(0,0,0,0.4); animation:pulse 2.6s ease infinite;}
+.wa-float svg{width:28px; height:28px; color:#fff;}
+@keyframes pulse{0%,100%{box-shadow:0 14px 32px -10px rgba(0,0,0,0.4);} 50%{box-shadow:0 14px 32px -10px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.12);}}
+
+a:focus-visible, button:focus-visible{outline:2px solid var(--brown); outline-offset:3px;}
+
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header id="siteHeader">
+  <div class="container nav-inner">
+    <a href="#topo" class="logo-mark">
+      <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 14c-6 0-10 5-10 11 0 9 10 16 10 16"/>
+        <circle cx="24" cy="16" r="5"/>
+        <path d="M38 26c5-1 9 2 9 7 0 6-7 10-7 10"/>
+        <circle cx="42" cy="24" r="4"/>
+        <path d="M22 41c3 4 8 6 8 6"/>
+      </svg>
+      <span class="word"><b>Nutrindo por Amor</b><span>Nutrição &amp; Psicologia Infantil</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#oferta">Planos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contato" class="btn btn-ghost">Contato</a>
+      <a href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.19-1.78 1.24-.46.05-.95.24-3.18-.66-2.68-1.09-4.4-3.8-4.53-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.14.16-.29.35-.41.47-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.87.27.13.45.2.51.31.07.11.07.62-.15 1.23z"/></svg>
+        <span>Agende avaliação</span>
+      </a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="hero-mark-bg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M22 14c-6 0-10 5-10 11 0 9 10 16 10 16"/>
+      <circle cx="24" cy="16" r="5"/>
+      <path d="M38 26c5-1 9 2 9 7 0 6-7 10-7 10"/>
+      <circle cx="42" cy="24" r="4"/>
+      <path d="M22 41c3 4 8 6 8 6"/>
+    </svg>
+    <div class="container">
+      <div class="hero-grid reveal in">
+        <div class="hero-eyebrow"><span class="dot"></span><span class="eyebrow">Clínica de Nutrição e Psicologia Infantil · Curitiba</span></div>
+        <h1>Quando comer <em>deixa de ser uma batalha</em> em casa.</h1>
+        <p class="lede">Somos a Nutrindo por Amor. Cuidamos da alimentação e do comportamento infantil com uma equipe multiprofissional — nutrição, psicologia e psicopedagogia trabalhando juntas pela sua família.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.19-1.78 1.24-.46.05-.95.24-3.18-.66-2.68-1.09-4.4-3.8-4.53-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.14.16-.29.35-.41.47-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.87.27.13.45.2.51.31.07.11.07.62-.15 1.23z"/></svg>
+            Agende uma avaliação
+          </a>
+          <a href="#servicos" class="btn btn-ghost">Conhecer os serviços</a>
+        </div>
+        <div class="hero-tags">
+          <span>Alimentação e comportamento infantil</span>
+          <span>Seletividade alimentar</span>
+          <span>Obesidade infantil</span>
+          <span>Terapia alimentar</span>
+          <span>Psicologia</span>
+          <span>Psicopedagogia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" id="div1"><svg viewBox="0 0 64 64" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14c-6 0-10 5-10 11 0 9 10 16 10 16"/><circle cx="24" cy="16" r="5"/><path d="M38 26c5-1 9 2 9 7 0 6-7 10-7 10"/><circle cx="42" cy="24" r="4"/><path d="M22 41c3 4 8 6 8 6"/></svg></div>
+
+  <!-- SOBRE -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="sobre-inner reveal">
+        <p class="eyebrow">Reconhece essa cena?</p>
+        <h2 style="margin-top:12px; font-size:clamp(1.9rem,3.2vw,2.4rem);">Nem toda seletividade alimentar é birra.</h2>
+        <p>Nossa clínica reúne nutrição e psicologia infantil em um só lugar, porque a relação de uma criança com a comida quase sempre envolve mais do que o prato — envolve rotina, comportamento e emoção.</p>
+        <div class="pain-grid">
+          <div class="pain-card">"Seu filho só aceita arroz, pão e macarrão?"</div>
+          <div class="pain-card">"Seu filho não odeia comida... ele pode ter ansiedade."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" id="div2"><svg viewBox="0 0 64 64" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14c-6 0-10 5-10 11 0 9 10 16 10 16"/><circle cx="24" cy="16" r="5"/><path d="M38 26c5-1 9 2 9 7 0 6-7 10-7 10"/><circle cx="42" cy="24" r="4"/><path d="M22 41c3 4 8 6 8 6"/></svg></div>
+
+  <!-- SERVIÇOS -->
+  <section class="servicos" id="servicos">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Áreas de cuidado</p>
+        <h2>Serviços em destaque</h2>
+        <p>Uma equipe multiprofissional para tratar a alimentação infantil sob todos os ângulos.</p>
+      </div>
+    </div>
+    <div class="serv-grid reveal">
+      <div class="serv-card stagger-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8 6 5 9 5 13a7 7 0 0 0 14 0c0-4-3-7-7-11z"/></svg>
+        <h3>Alimentação e comportamento infantil</h3>
+        <p>Acompanhamento nutricional que olha para a rotina e o comportamento à mesa, não só para o cardápio.</p>
+        <a class="link" href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Alimenta%C3%A7%C3%A3o%20e%20Comportamento%20Infantil." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card stagger-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20c4-2 8-6 8-11a5 5 0 0 0-9-3 5 5 0 0 0-9 3c0 5 4 9 8 11z"/><path d="M9 12h6M12 9v6"/></svg>
+        <h3>Seletividade alimentar e obesidade infantil</h3>
+        <p>Direcionamento para crianças muito seletivas ou com ganho de peso fora da curva esperada.</p>
+        <a class="link" href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Seletividade%20Alimentar%20e%20Obesidade%20Infantil." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card stagger-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 15c1.5 1.5 6.5 1.5 8 0"/></svg>
+        <h3>Terapia alimentar</h3>
+        <p>Trabalho terapêutico dedicado à relação da criança com a comida, passo a passo.</p>
+        <a class="link" href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Terapia%20Alimentar." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card stagger-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23.5 8.5 21.5 12.5 19 16.65 12 21 12 21z"/></svg>
+        <h3>Psicologia infantil</h3>
+        <p>Acompanhamento psicológico para a criança e apoio para a família em todo o processo.</p>
+        <a class="link" href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Psicologia%20Infantil." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card stagger-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/></svg>
+        <h3>Psicopedagogia</h3>
+        <p>Suporte para dificuldades de aprendizagem que também podem se conectar à rotina alimentar.</p>
+        <a class="link" href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Psicopedagogia." target="_blank" rel="noopener">Saber mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="serv-card stagger-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        <h3>Agende sua avaliação</h3>
+        <p>Fale com a nossa equipe pelo WhatsApp para entender qual profissional é a mais indicada para o seu caso.</p>
+        <a class="link" href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="equipe" id="equipe">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Quem cuida da sua família</p>
+        <h2>Nossa equipe</h2>
+        <p>Nutricionistas e psicólogas dedicadas à infância, trabalhando de forma integrada.</p>
+      </div>
+      <div class="team-grid reveal">
+        <div class="team-card stagger-item"><div class="avatar">G</div><div><h4>Nutri Giulia</h4><span>Nutricionista</span></div></div>
+        <div class="team-card stagger-item"><div class="avatar">E</div><div><h4>Nutri Evelin</h4><span>Nutricionista</span></div></div>
+        <div class="team-card stagger-item"><div class="avatar">B</div><div><h4>Nutri Bárbara</h4><span>Nutricionista</span></div></div>
+        <div class="team-card stagger-item"><div class="avatar">K</div><div><h4>Nutri Kali</h4><span>Nutricionista</span></div></div>
+        <div class="team-card stagger-item"><div class="avatar">F</div><div><h4>Psico Fernanda</h4><span>Psicóloga</span></div></div>
+        <div class="team-card stagger-item"><div class="avatar">M</div><div><h4>Psico Mariana</h4><span>Psicóloga</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section class="oferta" id="oferta">
+    <div class="container">
+      <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+        <p class="eyebrow">Como agendar</p>
+        <h2>Escolha o formato do acompanhamento</h2>
+        <p>Fale com a nossa equipe pelo WhatsApp para confirmar disponibilidade, valores e o que está incluso em cada formato.</p>
+      </div>
+      <div class="plan-grid reveal">
+        <div class="plan stagger-item">
+          <div class="plan-name">Avaliação pontual</div>
+          <p class="plan-desc">Uma primeira consulta para entender o caso da criança e indicar os próximos passos.</p>
+          <a href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Avalia%C3%A7%C3%A3o%20Pontual." target="_blank" rel="noopener" class="btn btn-ghost">Falar no WhatsApp</a>
+        </div>
+        <div class="plan featured stagger-item">
+          <span class="tag">Mais procurado</span>
+          <div class="plan-name">Acompanhamento 90 dias</div>
+          <p class="plan-desc">Consultas ao longo de 3 meses, para mudanças de comportamento alimentar mais consistentes.</p>
+          <a href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Acompanhamento%20de%2090%20dias." target="_blank" rel="noopener" class="btn btn-primary">Falar no WhatsApp</a>
+        </div>
+        <div class="plan stagger-item">
+          <div class="plan-name">Acompanhamento 180 dias</div>
+          <p class="plan-desc">Acompanhamento mais longo, indicado para casos que envolvem nutrição e psicologia em conjunto.</p>
+          <a href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20o%20Acompanhamento%20de%20180%20dias." target="_blank" rel="noopener" class="btn btn-ghost">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="local" id="contato">
+    <div class="container">
+      <div class="local-inner reveal">
+        <p class="eyebrow">Vamos conversar</p>
+        <h2 style="margin-top:12px; font-size:clamp(1.9rem,3.2vw,2.4rem);">Fale com a nossa equipe pelo WhatsApp.</h2>
+        <p class="lede">Atendimento em Curitiba, PR — agende sua avaliação e conheça a profissional mais indicada para o seu caso.</p>
+        <div class="local-actions">
+          <a href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.19-1.78 1.24-.46.05-.95.24-3.18-.66-2.68-1.09-4.4-3.8-4.53-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.14.16-.29.35-.41.47-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.87.27.13.45.2.51.31.07.11.07.62-.15 1.23z"/></svg>
+            Agende uma avaliação
+          </a>
+        </div>
+        <div class="social-row">
+          <a class="social-btn" href="https://www.instagram.com/clinicanutrindoporamor/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container foot-inner">
+    <span>© 2026 Nutrindo por Amor · Nutrição e Psicologia Infantil</span>
+    <span>@clinicanutrindoporamor · Curitiba, PR</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/554195299805?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.29 1.19-1.78 1.24-.46.05-.95.24-3.18-.66-2.68-1.09-4.4-3.8-4.53-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.26.53-.32.7-.32.18 0 .35 0 .5.01.16.01.38-.06.6.46.22.53.75 1.83.82 1.96.07.13.11.29.02.47-.09.18-.14.29-.27.44-.14.16-.29.35-.41.47-.14.13-.28.28-.12.55.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.57.74 1.84.87.27.13.45.2.51.31.07.11.07.62-.15 1.23z"/></svg>
+</a>
+
+<script>
+(function(){
+  const header = document.getElementById('siteHeader');
+  const progress = document.getElementById('scrollProgress');
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      header.classList.toggle('scrolled', y > 40);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (docHeight > 0 ? (y / docHeight) * 100 : 0) + '%';
+      ticking = false;
+    });
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal, .divider');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(entry.target.classList.contains('divider') ? 'revealed' : 'in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  const staggerGroups = document.querySelectorAll('.serv-grid, .team-grid, .plan-grid');
+  const groupIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const items = entry.target.querySelectorAll('.stagger-item');
+        items.forEach((item, i) => {
+          item.style.transitionDelay = (i * 60) + 'ms';
+          item.classList.add('in');
+        });
+        groupIo.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.1});
+  staggerGroups.forEach(el => groupIo.observe(el));
+})();
+</script>
+
+</body>
+</html>
